@@ -1,0 +1,571 @@
+/* Cyber Register Page - Futuristic Theme */
+
+/* Register Variables */
+:root {
+  --register-bg: #000000;
+  --register-surface: #0a0a0f;
+  --register-elevated: #1a1a2e;
+  --register-accent: #00ffff;
+  --register-purple: #8b5cf6;
+  --register-pink: #f472b6;
+  --register-green: #10b981;
+  --register-text: #ffffff;
+  --register-text-secondary: #a1a1aa;
+  --register-text-dim: #a1a1aa;
+  --register-text-muted: #71717a;
+  --register-glass: rgba(0, 255, 255, 0.05);
+  --register-glass-hover: rgba(0, 255, 255, 0.1);
+  --register-glass-border: rgba(0, 255, 255, 0.2);
+  --register-border: rgba(0, 255, 255, 0.2);
+  --register-gradient: linear-gradient(135deg, #00ffff 0%, #8b5cf6 50%, #f472b6 100%);
+  --register-glow: 0 0 20px rgba(0, 255, 255, 0.5);
+  --register-transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --register-radius: 0.5rem;
+}
+
+/* Register Page */
+.register-page {
+  min-height: 100vh;
+  background: var(--register-bg);
+  position: relative;
+  overflow: hidden;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Cyber Grid Background */
+.register-page::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: -1;
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(50px, 50px); }
+}
+
+/* Animated Background Particles */
+.register-page::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 60%, rgba(244, 114, 182, 0.05) 0%, transparent 50%);
+  z-index: -1;
+  animation: cyberPulse 8s ease-in-out infinite;
+}
+
+@keyframes cyberPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+/* Main Container */
+.register-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  padding-top: 6rem; /* Account for fixed navbar */
+  position: relative;
+}
+
+/* Register Card */
+.register-card {
+  background: var(--register-glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--register-glass-border);
+  border-radius: var(--register-radius);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: var(--register-glow);
+  position: relative;
+  overflow: hidden;
+  animation: cyberFadeIn 0.6s ease-out;
+}
+
+@keyframes cyberFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.register-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--register-gradient);
+  opacity: 0.8;
+}
+
+.register-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: conic-gradient(from 0deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+  animation: cardRotate 10s linear infinite;
+  z-index: -1;
+}
+
+@keyframes cardRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Register Header */
+.register-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.register-logo {
+  width: 4rem;
+  height: 4rem;
+  background: var(--register-gradient);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--register-glow);
+}
+
+.register-logo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: conic-gradient(from 0deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: logoRotate 3s linear infinite;
+}
+
+@keyframes logoRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.register-logo span {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--register-bg);
+  z-index: 1;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.register-title {
+  font-size: 2rem;
+  font-weight: 700;
+  background: var(--register-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.register-subtitle {
+  font-size: 0.875rem;
+  color: var(--register-text-dim);
+  margin: 0;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Register Form */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--register-text);
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.register-input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background: var(--register-glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--register-glass-border);
+  border-radius: var(--register-radius);
+  font-size: 0.875rem;
+  color: var(--register-text);
+  transition: all var(--register-transition);
+  font-family: 'Space Grotesk', sans-serif;
+  position: relative;
+}
+
+.register-input::placeholder {
+  color: var(--register-text-muted);
+  font-style: italic;
+}
+
+.register-input:focus {
+  outline: none;
+  border-color: var(--register-accent);
+  box-shadow: var(--register-glow);
+  background: rgba(0, 255, 255, 0.1);
+}
+
+.register-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Register Button */
+.register-btn {
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  background: var(--register-gradient);
+  color: var(--register-bg);
+  border: none;
+  border-radius: var(--register-radius);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--register-transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  position: relative;
+  overflow: hidden;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.register-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.register-btn:hover::before {
+  left: 100%;
+}
+
+.register-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--register-glow);
+}
+
+.register-btn:active {
+  transform: translateY(0);
+}
+
+.register-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.register-spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(0, 0, 0, 0.3);
+  border-top: 2px solid var(--register-bg);
+  border-radius: 50%;
+  animation: registerSpin 1s linear infinite;
+}
+
+@keyframes registerSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Error and Success Messages */
+.register-error,
+.register-success {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--register-radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  animation: messageSlide 0.3s ease;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+@keyframes messageSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.register-error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+}
+
+.register-success {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #86efac;
+}
+
+/* Register Footer */
+.register-footer {
+  margin-top: 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.register-login-text {
+  font-size: 0.875rem;
+  color: var(--register-text-dim);
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.register-login-link {
+  color: var(--register-accent);
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 0.25rem;
+  transition: all var(--register-transition);
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.register-login-link:hover {
+  color: var(--register-purple);
+  text-decoration: underline;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .register-container {
+    padding-top: 5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .register-container {
+    padding: 1rem;
+    padding-top: 5rem;
+  }
+  
+  .register-card {
+    padding: 2rem 1.5rem;
+  }
+  
+  .register-title {
+    font-size: 1.75rem;
+  }
+}
+
+/* Cyber Glow Effects */
+.register-card:hover {
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+}
+
+/* Matrix Text Effect */
+.register-title::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--register-gradient);
+  transition: width 0.3s ease;
+}
+
+.register-header:hover .register-title::after {
+  width: 80px;
+}
+
+/* Button Styles */
+.register-button {
+  width: 100%;
+  padding: 1.25rem 2rem;
+  background: var(--register-gradient);
+  color: var(--register-text);
+  border: 2px solid transparent;
+  border-radius: var(--register-radius);
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Space Grotesk', sans-serif;
+  cursor: pointer;
+  transition: all var(--register-transition);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--register-glow);
+  margin-top: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.register-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.register-button:hover::before {
+  left: 100%;
+}
+
+.register-button:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--register-glow), 0 12px 30px rgba(0, 255, 255, 0.4);
+  border-color: var(--register-accent);
+}
+
+.register-button:active {
+  transform: translateY(-1px);
+}
+
+.register-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.register-button-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.register-button-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.register-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Sign In Link Button */
+.register-login-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.5rem 1rem;
+  background: var(--register-glass);
+  color: var(--register-text-secondary);
+  border: 1px solid var(--register-border);
+  border-radius: var(--register-radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: 'Space Grotesk', sans-serif;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--register-transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.register-login-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+  transition: left 0.3s;
+}
+
+.register-login-link:hover::before {
+  left: 100%;
+}
+
+.register-login-link:hover {
+  color: var(--register-accent);
+  background: var(--register-glass-hover);
+  border-color: var(--register-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 255, 255, 0.2);
+  text-decoration: none;
+}
+
+.register-login-link:active {
+  transform: translateY(0);
+}

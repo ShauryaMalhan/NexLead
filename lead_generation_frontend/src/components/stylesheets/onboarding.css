@@ -1,0 +1,206 @@
+/* Onboarding-specific styles */
+
+.dashboard-form-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.dashboard-form-list-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  width: 100%;
+}
+
+.onboard-icon-btn {
+  padding: 0.4rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--cyber-glass-border);
+  background: var(--cyber-glass);
+  color: var(--cyber-text);
+  box-shadow: var(--cyber-shadow);
+  transition: transform var(--cyber-transition-fast), box-shadow var(--cyber-transition), background var(--cyber-transition), border-color var(--cyber-transition);
+}
+
+.onboard-icon-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35), var(--matrix-glow);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(77, 208, 225, 0.45);
+}
+
+.onboard-icon-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+.onboard-add-btn {
+  border-color: rgba(102, 187, 106, 0.35);
+}
+.onboard-add-btn:hover {
+  border-color: rgba(102, 187, 106, 0.6);
+}
+
+.onboard-remove-btn {
+  border-color: rgba(244, 143, 177, 0.35);
+}
+.onboard-remove-btn:hover {
+  border-color: rgba(244, 143, 177, 0.6);
+}
+
+.onboard-back-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--cyber-glass-border);
+}
+
+.onboard-next-btn {
+  position: relative;
+}
+.onboard-next-btn::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: -2px;
+  bottom: -2px;
+  border-radius: 12px;
+  pointer-events: none;
+  border: 1px dashed rgba(77, 208, 225, 0.25);
+}
+
+/* Match glass-effect secondary buttons (like Forgot password) */
+.onboard-file-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--cyber-glass-border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--cyber-text);
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: transform var(--cyber-transition-fast), box-shadow var(--cyber-transition), background var(--cyber-transition), border-color var(--cyber-transition);
+}
+.onboard-file-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35), var(--matrix-glow);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(77, 208, 225, 0.45);
+}
+.onboard-file-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+/* Textarea matching inputs */
+.dashboard-form-textarea {
+  padding: var(--space-md) var(--space-lg);
+  background: var(--cyber-glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--cyber-glass-border);
+  border-radius: var(--cyber-radius);
+  font-size: 0.875rem;
+  color: var(--cyber-text);
+  transition: all var(--cyber-transition);
+  font-family: 'Space Grotesk', sans-serif;
+  width: 100%;
+}
+.dashboard-form-textarea:focus {
+  outline: none;
+  border-color: var(--cyber-accent);
+  box-shadow: var(--matrix-glow);
+  background: rgba(0, 255, 255, 0.1);
+}
+
+/* Progress visuals */
+.onboard-progress {
+  margin-top: 0.75rem;
+  margin-bottom: 1rem;
+}
+.onboard-progress-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--cyber-glass-border);
+  border-radius: 999px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+.onboard-progress-bar {
+  height: 100%;
+  background: var(--cyber-gradient);
+  box-shadow: var(--cyber-glow);
+  transition: width var(--cyber-transition);
+}
+.onboard-progress-meta {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.25rem;
+}
+.onboard-progress-value {
+  font-size: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--cyber-text-dim);
+}
+
+/* Stepper */
+.onboard-stepper {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.onboard-step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--cyber-glass-border);
+  background: rgba(255, 255, 255, 0.06);
+}
+.onboard-step.active {
+  border-color: rgba(77, 208, 225, 0.6);
+  background: rgba(255, 255, 255, 0.12);
+}
+.onboard-step.completed {
+  border-color: rgba(102, 187, 106, 0.6);
+}
+.onboard-step-index {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--cyber-glass-border);
+  font-size: 0.75rem;
+}
+.onboard-step-title {
+  font-size: 0.8rem;
+  color: var(--cyber-text-dim);
+}
+
+/* Card accents */
+.onboard-card {
+  position: relative;
+}
+.onboard-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: var(--cyber-radius-lg);
+  box-shadow: inset 0 0 0 1px rgba(77, 208, 225, 0.12);
+}
+
+.onboard-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-direction: row;
+}
+

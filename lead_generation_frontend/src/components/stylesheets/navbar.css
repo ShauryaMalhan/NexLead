@@ -1,0 +1,396 @@
+/* Cyber Navbar - Futuristic Theme */
+
+/* Cyber Navbar Variables */
+:root {
+  --navbar-bg: rgba(0, 0, 0, 0.9);
+  --navbar-glass: rgba(0, 255, 255, 0.05);
+  --navbar-border: rgba(0, 255, 255, 0.2);
+  --navbar-text: #ffffff;
+  --navbar-text-secondary: #a1a1aa;
+  --navbar-accent: #00ffff;
+  --navbar-purple: #8b5cf6;
+  --navbar-pink: #f472b6;
+  --navbar-gradient: linear-gradient(135deg, #00ffff 0%, #8b5cf6 50%, #f472b6 100%);
+  --navbar-glow: 0 0 20px rgba(0, 255, 255, 0.3);
+  --navbar-transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --navbar-radius: 0.5rem;
+}
+
+/* Navbar Container */
+.navbar-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--navbar-bg);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--navbar-border);
+  padding: 1rem 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.navbar-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--navbar-gradient);
+  opacity: 0.6;
+}
+
+/* Navbar Content */
+.navbar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Brand Section */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  transition: all var(--navbar-transition);
+  padding: 0.5rem;
+  border-radius: var(--navbar-radius);
+}
+
+.navbar-brand:hover {
+  transform: translateY(-1px);
+  background: var(--navbar-glass);
+  box-shadow: var(--navbar-glow);
+}
+
+.navbar-brand:active {
+  transform: translateY(0);
+}
+
+.navbar-logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--navbar-gradient);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--navbar-glow);
+}
+
+.navbar-logo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: conic-gradient(from 0deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: logoRotate 3s linear infinite;
+}
+
+@keyframes logoRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.navbar-logo span {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--navbar-bg);
+  z-index: 1;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.navbar-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: var(--navbar-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Actions Section */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Settings Button */
+.navbar-settings-btn {
+  background: var(--navbar-glass);
+  border: 1px solid var(--navbar-border);
+  border-radius: var(--navbar-radius);
+  padding: 0.5rem;
+  color: var(--navbar-text-secondary);
+  cursor: pointer;
+  transition: all var(--navbar-transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar-settings-btn:hover {
+  color: var(--navbar-accent);
+  border-color: var(--navbar-accent);
+  box-shadow: var(--navbar-glow);
+  transform: translateY(-1px);
+}
+
+.navbar-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Auth Buttons */
+.navbar-auth-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.navbar-login-btn {
+  padding: 0.5rem 1rem;
+  background: transparent;
+  color: var(--navbar-text);
+  border: 1px solid var(--navbar-border);
+  border-radius: var(--navbar-radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--navbar-transition);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.navbar-login-btn:hover {
+  background: var(--navbar-glass);
+  border-color: var(--navbar-accent);
+  color: var(--navbar-accent);
+  transform: translateY(-1px);
+  box-shadow: var(--navbar-glow);
+}
+
+.navbar-register-btn {
+  padding: 0.5rem 1rem;
+  background: var(--navbar-gradient);
+  color: var(--navbar-bg);
+  border: none;
+  border-radius: var(--navbar-radius);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all var(--navbar-transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  position: relative;
+  overflow: hidden;
+}
+
+.navbar-register-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.navbar-register-btn:hover::before {
+  left: 100%;
+}
+
+.navbar-register-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--navbar-glow);
+}
+
+/* User Profile */
+.navbar-user-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  background: var(--navbar-glass);
+  border: 1px solid var(--navbar-border);
+  border-radius: var(--navbar-radius);
+  transition: all var(--navbar-transition);
+}
+
+.navbar-user-profile:hover {
+  border-color: var(--navbar-accent);
+  box-shadow: var(--navbar-glow);
+}
+
+.navbar-user-avatar {
+  width: 2rem;
+  height: 2rem;
+  background: var(--navbar-gradient);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--navbar-bg);
+  font-family: 'JetBrains Mono', monospace;
+  position: relative;
+  overflow: hidden;
+}
+
+.navbar-user-avatar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: conic-gradient(from 0deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: avatarRotate 4s linear infinite;
+}
+
+@keyframes avatarRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.navbar-user-avatar span {
+  z-index: 1;
+}
+
+.navbar-user-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--navbar-text);
+  transition: all var(--navbar-transition);
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.navbar-user-name.loading {
+  color: var(--navbar-text-secondary);
+  font-style: italic;
+}
+
+/* Logout Button */
+.navbar-logout-btn {
+  background: none;
+  border: none;
+  color: var(--navbar-text-secondary);
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: var(--navbar-radius);
+  transition: all var(--navbar-transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.5rem;
+}
+
+.navbar-logout-btn:hover {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.1);
+  transform: scale(1.1);
+}
+
+.navbar-logout-btn:active {
+  transform: scale(0.95);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 0.75rem 1rem;
+  }
+  
+  .navbar-content {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: stretch;
+  }
+  
+  .navbar-brand {
+    justify-content: center;
+  }
+  
+  .navbar-actions {
+    justify-content: center;
+  }
+  
+  .navbar-title {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar-user-name {
+    display: none;
+  }
+  
+  .navbar-auth-buttons {
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+  
+  .navbar-login-btn,
+  .navbar-register-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Cyber Glow Effects */
+.navbar-container:hover {
+  box-shadow: 0 4px 30px rgba(0, 255, 255, 0.1);
+}
+
+/* Matrix Text Effect */
+.navbar-title::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--navbar-gradient);
+  transition: width 0.3s ease;
+}
+
+.navbar-brand:hover .navbar-title::after {
+  width: 100%;
+}
+
+/* Cyber Pulse Animation */
+@keyframes cyberPulse {
+  0%, 100% { 
+    box-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+  }
+  50% { 
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+  }
+}
+
+.navbar-logo:hover {
+  animation: cyberPulse 1s ease-in-out infinite;
+}
